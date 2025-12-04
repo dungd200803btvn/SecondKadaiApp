@@ -9,11 +9,21 @@ import UIKit
 
 class ViewController: UIViewController {
 
+    @IBOutlet weak var nameTextField: UITextField!
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        // Do any additional setup after loading the view.
     }
 
-
+    @IBAction func nextButtonTapped(_ sender: UIButton) {
+        // Ẩn bàn phím trước khi chuyển màn
+        nameTextField.resignFirstResponder()
+    }
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "showSecond" {
+            if let dest = segue.destination as? ResultViewController {
+                dest.name = nameTextField.text ?? ""
+            }
+        }
+    }
 }
-
